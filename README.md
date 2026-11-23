@@ -6,6 +6,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 |---|---|
 | `alphaai-linkedin` | Writes LinkedIn posts in alpha.ai's company brand voice (Danish) and renders a matching graphic from seven branded templates. |
 | `inbox` | Triages Gmail and your Drag boards in one queue through the Alpha One MCP. Clears the noise in bulk, then walks the rest one item at a time. |
+| `file-watch-audit` | Audits every pending File Watcher warning in Alpha One: clears update and upload noise in bulk, investigates possible compromises and data leaks, proposes ignore rules. |
 
 ## Examples
 
@@ -89,6 +90,24 @@ plugins/inbox/skills/inbox/
 ├── SKILL.md             workflow: gather → clear noise → walk → after-send → close out
 └── references/setup.md  the first-time questions and the settings file format
 ```
+
+## Plugin: file-watch-audit
+
+```
+/plugin install file-watch-audit@alpha-skills
+```
+
+Then type `/file-watch-audit:file-watch-audit` (add a domain to audit one site), or just
+*"audit the file watcher"*.
+
+It checks that every watcher is still scanning, groups the pending changes, clears updates,
+uploads and cache noise in bulk with a note on each, and digs into anything that looks like a
+compromise or a data leak. It shows you one report and marks nothing until you say yes. It
+never changes a client server without your go.
+
+**Requirements:** the Alpha One MCP server (`alphaone`) and the File Watcher permission
+(admins and managers). Investigating a suspicious file needs SSH access to that host or a
+Site Bridge connection.
 
 ## Maintaining
 

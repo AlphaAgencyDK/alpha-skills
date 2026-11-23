@@ -1,0 +1,11 @@
+{
+  "name": "file-watch-audit",
+  "description": "Audit every pending File Watcher warning in Alpha One across the Security Package sites: health check, group the changes, clear update/upload noise in bulk, investigate anything that looks like a compromise or a data leak, and propose ignore rules.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["security", "file-watcher", "wordpress", "prestashop", "audit", "alpha-one"]
+}

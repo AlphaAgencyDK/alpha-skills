@@ -17,6 +17,11 @@
       "name": "inbox",
       "source": "./plugins/inbox",
       "description": "Triage Gmail and your Drag boards in one queue through the Alpha One MCP. Asks which boards to use the first time."
+    },
+    {
+      "name": "file-watch-audit",
+      "source": "./plugins/file-watch-audit",
+      "description": "Audit every pending File Watcher warning in Alpha One: clear update and upload noise in bulk, investigate possible compromises and data leaks, propose ignore rules."
     }
   ]
 }
