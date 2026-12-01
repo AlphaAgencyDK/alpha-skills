@@ -1,0 +1,11 @@
+{
+  "name": "verify",
+  "description": "Before saying a change works: a ladder of checks from verifying the verifier through tests, data, API contract and runtime to what is actually deployed, and the rule to report the rung you reached.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["verification", "testing", "qa", "deploy"]
+}

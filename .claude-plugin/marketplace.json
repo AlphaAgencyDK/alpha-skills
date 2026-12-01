@@ -27,6 +27,26 @@
       "name": "ssh-onboard",
       "source": "./plugins/ssh-onboard",
       "description": "Give Claude SSH access to a client's hosting account: key, cPanel public key, ~/.ssh/config alias with the right port, login test, optional PHP Reporter."
+    },
+    {
+      "name": "wrap",
+      "source": "./plugins/wrap",
+      "description": "Close out a finished Alpha One task in one step: comment and close or hand on, log time, reply to the client."
+    },
+    {
+      "name": "tasks",
+      "source": "./plugins/tasks",
+      "description": "Go through your open Alpha One tasks in one queue: clear dead ones in bulk, then one at a time with a one-word action."
+    },
+    {
+      "name": "verify",
+      "source": "./plugins/verify",
+      "description": "Before saying a change works: climb a ladder of checks up to what is actually deployed, and report the rung you reached."
+    },
+    {
+      "name": "slack-setup",
+      "source": "./plugins/slack-setup",
+      "description": "Set up your own Slack skills: a slack-voice skill learned from your messages, and an /update skill for DMing colleagues."
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "name": "tasks",
+  "description": "Go through your open Alpha One tasks in one queue: clear dead ones in bulk, then one at a time, overdue first, with a one-word action each.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["tasks", "alpha-one", "triage", "planning"]
+}

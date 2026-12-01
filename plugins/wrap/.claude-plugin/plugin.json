@@ -1,0 +1,11 @@
+{
+  "name": "wrap",
+  "description": "Close out a finished Alpha One task in one step: comment and close, or send to QA / reassign, plus optionally log time and reply to the client.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["tasks", "alpha-one", "time-tracking", "workflow"]
+}

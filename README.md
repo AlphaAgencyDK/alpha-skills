@@ -8,6 +8,10 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `inbox` | Triages Gmail and your Drag boards in one queue through the Alpha One MCP. Clears the noise in bulk, then walks the rest one item at a time. |
 | `file-watch-audit` | Audits every pending File Watcher warning in Alpha One: clears update and upload noise in bulk, investigates possible compromises and data leaks, proposes ignore rules. |
 | `ssh-onboard` | Gives Claude SSH access to a client's hosting account: key, public key for cPanel, `~/.ssh/config` alias with the right port, login test, optional PHP Reporter. |
+| `wrap` | Closes out a finished Alpha One task: comment and close (or send to QA / reassign), log time, reply to the client. |
+| `tasks` | Goes through your open Alpha One tasks: clears dead ones in bulk, then one at a time, overdue first. |
+| `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
+| `slack-setup` | Helps you build your *own* Slack skills: a `slack-voice` skill learned from your messages, and an `/update` command. |
 
 ## Examples
 
@@ -127,6 +131,62 @@ can also install the PHP Reporter plugin.
 
 **Requirements:** OpenSSH (`ssh`, `ssh-keygen`), built into Windows 10+, macOS and Linux, and
 access to the client's hosting control panel to authorize the key.
+
+## Plugin: wrap
+
+```
+/plugin install wrap@alpha-skills
+```
+
+`/wrap:wrap` after finishing a task: comments what was done and closes it. Add `qa`, a person,
+a time or `mail`: `/wrap:wrap qa anna 30m` moves it to QA, assigns Anna and logs 30 min. It shows
+the comment and plan before writing anything, and drafts client mail in the chat first.
+
+**Requirements:** the Alpha One MCP server (`alphaone`). `mail` needs Google connected in Alpha One.
+
+## Plugin: tasks
+
+```
+/plugin install tasks@alpha-skills
+```
+
+`/tasks:tasks` (or `/tasks:tasks overdue`, `week`, a project or a person), or just *"go through
+my tasks"*. Shows your open tasks grouped by due date, proposes closing the dead ones in one go,
+then walks the rest one at a time: answer `do it`, `friday`, `give to <name>`, `close`, `log 30m`
+or `next`.
+
+**Requirements:** the Alpha One MCP server (`alphaone`).
+
+## Plugin: verify
+
+```
+/plugin install verify@alpha-skills
+```
+
+Loads by itself before Claude says a change works, or say *"verify this"*. It checks that the
+checks can fail at all, then climbs static checks → tests → data → API contract → running app →
+deployed, and makes Claude report which of those it actually reached. Not tied to Alpha One;
+works in any repo.
+
+## Plugin: slack-setup
+
+```
+/plugin install slack-setup@alpha-skills
+```
+
+These two skills don't do the work themselves; they build a personal skill for you, saved in
+`~/.claude/skills/` on your own machine (nothing personal goes into this repo).
+
+- `/slack-setup:voice` reads your own Slack messages, works out how you write (language per
+  person, length, emojis, phrases), checks it with you on test messages and saves a
+  `slack-voice` skill. After that, Claude writes Slack messages that sound like you. Run it
+  again later to refresh.
+- `/slack-setup:update` finds the colleagues you message most, looks up their Slack ids and
+  saves an `/update` skill: `/update anna` then DMs Anna a short note on what this session did.
+  Run `voice` first.
+
+**Requirements:** the Alpha One MCP server (`alphaone`) with Slack connected under Alpha One →
+Settings → Integrations.
 
 ## Maintaining
 
