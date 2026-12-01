@@ -22,6 +22,11 @@
       "name": "file-watch-audit",
       "source": "./plugins/file-watch-audit",
       "description": "Audit every pending File Watcher warning in Alpha One: clear update and upload noise in bulk, investigate possible compromises and data leaks, propose ignore rules."
+    },
+    {
+      "name": "ssh-onboard",
+      "source": "./plugins/ssh-onboard",
+      "description": "Give Claude SSH access to a client's hosting account: key, cPanel public key, ~/.ssh/config alias with the right port, login test, optional PHP Reporter."
     }
   ]
 }

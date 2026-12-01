@@ -1,0 +1,11 @@
+{
+  "name": "ssh-onboard",
+  "description": "Give Claude SSH access to a client's hosting account: per-client key, public key for cPanel, ~/.ssh/config alias with the right host and port, login test, and optionally the PHP Reporter plugin.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["ssh", "cpanel", "hosting", "wordpress", "prestashop", "onboarding"]
+}

@@ -7,6 +7,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `alphaai-linkedin` | Writes LinkedIn posts in alpha.ai's company brand voice (Danish) and renders a matching graphic from seven branded templates. |
 | `inbox` | Triages Gmail and your Drag boards in one queue through the Alpha One MCP. Clears the noise in bulk, then walks the rest one item at a time. |
 | `file-watch-audit` | Audits every pending File Watcher warning in Alpha One: clears update and upload noise in bulk, investigates possible compromises and data leaks, proposes ignore rules. |
+| `ssh-onboard` | Gives Claude SSH access to a client's hosting account: key, public key for cPanel, `~/.ssh/config` alias with the right port, login test, optional PHP Reporter. |
 
 ## Examples
 
@@ -108,6 +109,24 @@ never changes a client server without your go.
 **Requirements:** the Alpha One MCP server (`alphaone`) and the File Watcher permission
 (admins and managers). Investigating a suspicious file needs SSH access to that host or a
 Site Bridge connection.
+
+## Plugin: ssh-onboard
+
+```
+/plugin install ssh-onboard@alpha-skills
+```
+
+Then type `/ssh-onboard:ssh-onboard <domain>`, or just *"set up SSH for example.dk"*.
+
+It checks whether you already have a key for the site, generates a per-client key, gives you
+the public key to paste into cPanel (SSH Access → Import Key → Authorize), writes the
+`~/.ssh/config` alias with the right host and port for the provider (AzeHosting, Hosting4Real,
+Simply.com, SiteGround), tests the login and identifies the CMS and PHP version. Your aliases
+are listed in `~/.claude/alpha-skills/ssh-hosts.md`. With a PHP Review key from Alpha One it
+can also install the PHP Reporter plugin.
+
+**Requirements:** OpenSSH (`ssh`, `ssh-keygen`), built into Windows 10+, macOS and Linux, and
+access to the client's hosting control panel to authorize the key.
 
 ## Maintaining
 
