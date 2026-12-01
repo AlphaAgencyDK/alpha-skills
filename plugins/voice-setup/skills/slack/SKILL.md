@@ -1,6 +1,6 @@
 ---
-name: voice
-description: Build the user's own personal slack-voice skill from their real Slack messages, so Claude writes Slack messages that sound like them and not like an AI. Reads their own messages through the Alpha One MCP, finds their patterns (language per person, length, greetings, emojis, recurring phrases, spelling habits), checks the result with them, and saves it as ~/.claude/skills/slack-voice/SKILL.md. Use when the user types /slack-setup:voice, or says "set up my Slack voice", "learn how I write on Slack", "make Claude write like me", or wants to refresh an existing slack-voice skill.
+name: slack
+description: Build the user's own personal slack-voice skill from their real Slack messages, so Claude writes Slack messages that sound like them and not like an AI. Reads their own messages through the Alpha One MCP, finds their patterns (language per person, length, greetings, emojis, recurring phrases, spelling habits), checks the result with them, and saves it as ~/.claude/skills/slack-voice/SKILL.md. Use when the user types /voice-setup:slack, or says "set up my Slack voice", "learn how I write on Slack", "make Claude write like me", or wants to refresh an existing slack-voice skill.
 ---
 
 # Set up your slack-voice skill
@@ -17,7 +17,7 @@ Load with one tool search (Alpha One MCP, normally `mcp__alphaone__*`; if the pr
 nothing, search by bare name): `whoami, slack_search_messages, slack_read_conversation`.
 
 If they don't exist, tell the user to add the server
-(`claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, sign in via `/mcp`)
+(`claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, sign in via `/mcp`, or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there)
 and connect Slack under Alpha One → Settings → Integrations.
 
 If `~/.claude/skills/slack-voice/SKILL.md` already exists, say so and ask: refresh it from
@@ -91,5 +91,5 @@ Offer to add this line to `~/.claude/CLAUDE.md` so every session uses it:
 Add it only on a yes, and don't touch anything else in the file.
 
 Finish with one line: where the skill was saved, how many messages it's based on, and that
-`/slack-setup:voice` refreshes it later. If they don't have an `/update` skill yet, mention
-`/slack-setup:update`.
+`/voice-setup:slack` refreshes it later. If they don't have an `/update` skill yet, mention
+`/voice-setup:update`, and if they have no email-voice skill, `/voice-setup:email`.

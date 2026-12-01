@@ -20,7 +20,7 @@ Load these with one tool search. They come from the Alpha One MCP server, normal
 
 Add `search_gmail_messages, get_gmail_thread_content, send_gmail_message, drag_read_card, drag_reply_card, drag_move_card, drag_archive_card` only when `mail` is asked for.
 
-If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`.
+If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp` (or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there).
 
 **Timezone:** use `timezone` from `~/.claude/alpha-skills/inbox.json` if that file exists, otherwise the machine's local timezone. Pass it to every tool that takes one.
 

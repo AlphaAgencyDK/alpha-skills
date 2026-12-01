@@ -1,6 +1,6 @@
 ---
 name: update
-description: Build the user's own personal /update skill — a command that sends a colleague a short Slack DM about what was done in the current Claude session (a finished task, fix, deploy). Finds the colleagues they message most, looks up their Slack user ids and languages, and saves it as ~/.claude/skills/update/SKILL.md. Use when the user types /slack-setup:update, or says "set up an update skill", or wants to add people to their existing /update skill.
+description: Build the user's own personal /update skill — a command that sends a colleague a short Slack DM about what was done in the current Claude session (a finished task, fix, deploy). Finds the colleagues they message most, looks up their Slack user ids and languages, and saves it as ~/.claude/skills/update/SKILL.md. Use when the user types /voice-setup:update, or says "set up an update skill", or wants to add people to their existing /update skill.
 ---
 
 # Set up your /update skill
@@ -16,11 +16,11 @@ Load with one tool search (Alpha One MCP, normally `mcp__alphaone__*`; if the pr
 nothing, search by bare name): `whoami, slack_search_messages, slack_find_user, slack_list_conversations`.
 
 If they don't exist, tell the user to add the server
-(`claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, sign in via `/mcp`)
+(`claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, sign in via `/mcp`, or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there)
 and connect Slack under Alpha One → Settings → Integrations.
 
 Check for `~/.claude/skills/slack-voice/SKILL.md`. If it's missing, recommend running
-`/slack-setup:voice` first (the update skill writes in that voice). Continue if they'd rather
+`/voice-setup:slack` first (the update skill writes in that voice). Continue if they'd rather
 not; the update skill then just writes short, plain messages.
 
 If `~/.claude/skills/update/SKILL.md` already exists, offer to add or fix people in its table

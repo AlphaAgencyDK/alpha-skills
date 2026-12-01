@@ -19,7 +19,7 @@ Load the tools with one tool search. They come from the Alpha One MCP server, no
 
 `file_watch_overview, file_watch_changes, file_watch_review, site_bridge_sites, site_bridge`
 
-- If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`.
+- If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp` (or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there).
 - The File Watcher tools need the **tool.file-watcher** permission (admins and managers). If they answer with a permission error, say so and stop.
 - `file_watch_review` records the user as reviewer, exactly like the page. Never try to change review status any other way.
 

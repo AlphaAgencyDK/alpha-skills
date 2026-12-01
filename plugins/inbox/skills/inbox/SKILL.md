@@ -17,7 +17,7 @@ Load the tools below with one tool search. They come from the Alpha One MCP serv
 
 Add `time_log, budget_health` when time logging is on, and `slack_unreads, slack_read_thread, slack_send_message` when Slack is in scope.
 
-If no Alpha One tools exist at all, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`.
+If no Alpha One tools exist at all, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp` (or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there).
 
 **Settings** live in `~/.claude/alpha-skills/inbox.json`, outside the plugin folder so that plugin updates don't erase them. Read that file, and:
 - **Missing, or its `email` differs from `whoami`:** run the first-time setup in [references/setup.md](references/setup.md), then continue here.

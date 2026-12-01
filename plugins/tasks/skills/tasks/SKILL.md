@@ -21,7 +21,7 @@ Load these with one tool search. They come from the Alpha One MCP server, normal
 
 `whoami, resolve, tasks_list, task_get, task_update, task_comment, task_todo_toggle, time_log, budget_health`
 
-If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`.
+If no Alpha One tools exist, stop and tell the user to add the server: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp` (or create a long-lived token under Alpha One → Settings → Integrations and run the `claude mcp add` command shown there).
 
 **Timezone:** use `timezone` from `~/.claude/alpha-skills/inbox.json` if that file exists, otherwise the machine's local timezone. Compute "today", "overdue" and "this week" in it, and pass it to every tool that takes one.
 

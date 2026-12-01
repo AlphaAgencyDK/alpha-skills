@@ -44,9 +44,9 @@
       "description": "Before saying a change works: climb a ladder of checks up to what is actually deployed, and report the rung you reached."
     },
     {
-      "name": "slack-setup",
-      "source": "./plugins/slack-setup",
-      "description": "Set up your own Slack skills: a slack-voice skill learned from your messages, and an /update skill for DMing colleagues."
+      "name": "voice-setup",
+      "source": "./plugins/voice-setup",
+      "description": "Set up your own writing skills from your real messages: Slack voice, email voice, and an /update command for DMing colleagues."
     }
   ]
 }

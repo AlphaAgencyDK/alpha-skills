@@ -1,0 +1,17 @@
+{
+  "name": "voice-setup",
+  "description": "Set up your own writing skills from your real messages: a slack-voice skill, an email-voice skill, and an /update command that DMs colleagues what you finished.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": [
+    "slack",
+    "email",
+    "writing-style",
+    "setup",
+    "alpha-one"
+  ]
+}

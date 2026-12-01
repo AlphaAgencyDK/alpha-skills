@@ -11,7 +11,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `wrap` | Closes out a finished Alpha One task: comment and close (or send to QA / reassign), log time, reply to the client. |
 | `tasks` | Goes through your open Alpha One tasks: clears dead ones in bulk, then one at a time, overdue first. |
 | `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
-| `slack-setup` | Helps you build your *own* Slack skills: a `slack-voice` skill learned from your messages, and an `/update` command. |
+| `voice-setup` | Helps you build your *own* writing skills from your real messages: Slack voice, email voice, and an `/update` command. |
 
 ## Examples
 
@@ -52,6 +52,15 @@ Node.
 An org Owner adds the repo under **Organization settings → Plugins & skills → Add → Sync from
 GitHub**. It re-syncs on every push to `main`. The writing works in chat; rendering the
 graphic needs a browser, so in claude.ai you get the HTML file and render it from Claude Code.
+
+## Alpha One MCP
+
+Most plugins need the Alpha One MCP server. Add it once, either way:
+
+- **Sign in:** `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then
+  sign in through `/mcp`.
+- **Long-lived token:** create one under Alpha One → Settings → Integrations and run the
+  `claude mcp add` command shown there.
 
 ## Plugin: alphaai-linkedin
 
@@ -168,25 +177,27 @@ checks can fail at all, then climbs static checks → tests → data → API con
 deployed, and makes Claude report which of those it actually reached. Not tied to Alpha One;
 works in any repo.
 
-## Plugin: slack-setup
+## Plugin: voice-setup
 
 ```
-/plugin install slack-setup@alpha-skills
+/plugin install voice-setup@alpha-skills
 ```
 
-These two skills don't do the work themselves; they build a personal skill for you, saved in
-`~/.claude/skills/` on your own machine (nothing personal goes into this repo).
+These skills don't do the work themselves; they build a personal skill for you, saved in
+`~/.claude/skills/` on your own machine (nothing personal goes into this repo). Run each once,
+and again later to refresh.
 
-- `/slack-setup:voice` reads your own Slack messages, works out how you write (language per
+- `/voice-setup:slack` reads your own Slack messages, works out how you write (language per
   person, length, emojis, phrases), checks it with you on test messages and saves a
-  `slack-voice` skill. After that, Claude writes Slack messages that sound like you. Run it
-  again later to refresh.
-- `/slack-setup:update` finds the colleagues you message most, looks up their Slack ids and
+  `slack-voice` skill. After that, Claude writes Slack messages that sound like you.
+- `/voice-setup:email` does the same for your sent Gmail, per audience (clients, colleagues,
+  suppliers) and language, and saves an `email-voice` skill. Example mails are anonymised.
+- `/voice-setup:update` finds the colleagues you message most, looks up their Slack ids and
   saves an `/update` skill: `/update anna` then DMs Anna a short note on what this session did.
-  Run `voice` first.
+  Run `slack` first.
 
-**Requirements:** the Alpha One MCP server (`alphaone`) with Slack connected under Alpha One →
-Settings → Integrations.
+**Requirements:** the Alpha One MCP server (`alphaone`) with Slack and Google connected under
+Alpha One → Settings → Integrations.
 
 ## Maintaining
 
