@@ -47,6 +47,11 @@
       "name": "voice-setup",
       "source": "./plugins/voice-setup",
       "description": "Set up your own writing skills from your real messages: Slack voice, email voice, and an /update command for DMing colleagues."
+    },
+    {
+      "name": "scope",
+      "source": "./plugins/scope",
+      "description": "Turn meeting notes into a clear project scope: what the client asked for, what already exists, what is too vague to estimate, and the questions to ask the client."
     }
   ]
 }

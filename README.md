@@ -11,6 +11,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `wrap` | Closes out a finished Alpha One task: comment and close (or send to QA / reassign), log time, reply to the client. |
 | `tasks` | Goes through your open Alpha One tasks: clears dead ones in bulk, then one at a time, overdue first. |
 | `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
+| `scope` | Turns sales-meeting notes into a scope a developer can estimate from, plus the questions the client still has to answer. |
 | `voice-setup` | Helps you build your *own* writing skills from your real messages: Slack voice, email voice, and an `/update` command. |
 
 ## Examples
@@ -176,6 +177,32 @@ Loads by itself before Claude says a change works, or say *"verify this"*. It ch
 checks can fail at all, then climbs static checks → tests → data → API contract → running app →
 deployed, and makes Claude report which of those it actually reached. Not tied to Alpha One;
 works in any repo.
+
+## Plugin: scope
+
+```
+/plugin install scope@alpha-skills
+```
+
+`/scope:scope`, then paste your meeting notes, give a file, or name the client (it finds the
+Fireflies meeting and lead in Alpha One). Or just *"her er mine mødenoter, hvad skal jeg spørge
+kunden om?"*.
+
+It lists what the client asked for, checks each wish against the Modulkatalog (exists already,
+catalogue price, or needs an estimate), flags what is too vague to price ("they want inventory
+and WhatsApp") and external costs like Meta/WhatsApp fees or closed APIs. Then it goes through
+the open points with you one question at a time and ends with a scope brief and a list of
+questions for the client. It never sends anything, and it never makes up prices: only the
+Modulkatalog's ranges, otherwise a size band and "needs an estimate".
+
+**Requirements:** the Alpha One MCP server (`alphaone`); catalogue prices need a sales role.
+Without the server it still works on pasted notes, just without prices and Fireflies lookup.
+
+```
+plugins/scope/skills/scope/
+├── SKILL.md                     workflow: notes → extract → check → overview → explore → brief
+└── references/question-bank.md  the questions that decide the size of common modules
+```
 
 ## Plugin: voice-setup
 

@@ -1,0 +1,11 @@
+{
+  "name": "scope",
+  "description": "Turn meeting notes into a clear project scope: what the client asked for, what already exists, what is still vague, and the questions to ask before anyone gives an estimate.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["sales", "scoping", "meetings", "alpha-one", "estimates"]
+}
