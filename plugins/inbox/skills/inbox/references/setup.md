@@ -83,7 +83,8 @@ Write `~/.claude/alpha-skills/inbox.json`, creating the folder if needed:
   "include_slack": false,
   "include_tasks": false,
   "always_archive": ["Leave and approval emails"],
-  "always_keep": []
+  "always_keep": [],
+  "declined_filters": []
 }
 ```
 

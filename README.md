@@ -5,7 +5,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | Plugin | What it does |
 |---|---|
 | `alphaai-linkedin` | Writes LinkedIn posts in alpha.ai's company brand voice (Danish) and renders a matching graphic from seven branded templates. |
-| `inbox` | Triages Gmail and your Drag boards in one queue through the Alpha One MCP. Clears the noise in bulk, then walks the rest one item at a time. |
+| `inbox` | Triages Gmail and your Drag boards in one queue through the Alpha One MCP. Clears the noise in bulk, suggests Gmail filters for recurring noise, then walks the rest one item at a time. |
 | `file-watch-audit` | Audits every pending File Watcher warning in Alpha One: clears update and upload noise in bulk, investigates possible compromises and data leaks, proposes ignore rules. |
 | `ssh-onboard` | Gives Claude SSH access to a client's hosting account: key, public key for cPanel, `~/.ssh/config` alias with the right port, login test, optional PHP Reporter. |
 | `wrap` | Closes out a finished Alpha One task: comment and close (or send to QA / reassign), log time, reply to the client. |
@@ -95,6 +95,10 @@ Then type `/inbox:inbox`, or just *"clean up my inbox"*.
 The first run asks which Drag boards to cover, which cards on them, and whether to log time.
 Your answers are saved in `~/.claude/alpha-skills/inbox.json`, so plugin updates keep them. To
 change them, type `/inbox:inbox setup`.
+
+After clearing the noise it suggests Gmail filters for senders you keep archiving by hand (on your
+own mailbox only, with a preview of what each filter would catch). Ask for just that with
+*"suggest filters"* or *"cut down my spam"*.
 
 **Requirements:** the Alpha One MCP server (`alphaone`), with Google connected under Alpha One →
 Settings → Integrations. Connecting Drag and Slack there is optional. Without Drag, the skill
