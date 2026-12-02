@@ -184,9 +184,12 @@ works in any repo.
 /plugin install scope@alpha-skills
 ```
 
-`/scope:scope`, then paste your meeting notes, give a file, or name the client (it finds the
-Fireflies meeting and lead in Alpha One). Or just *"her er mine mødenoter, hvad skal jeg spørge
-kunden om?"*.
+After installing, reconnect the Alpha One server under `/mcp` or restart VS Code so the skill
+shows up.
+
+No command needed: paste your meeting notes and ask, e.g. *"her er mine mødenoter, hvad skal jeg
+spørge kunden om?"*, or just name the client and it finds the Fireflies meeting and lead in
+Alpha One. A file path or a Slack/Drive link works too. To start it directly, type `/scope:scope`.
 
 It lists what the client asked for, checks each wish against the Modulkatalog (exists already,
 catalogue price, or needs an estimate), flags what is too vague to price ("they want inventory
