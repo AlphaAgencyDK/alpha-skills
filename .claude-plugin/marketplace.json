@@ -52,6 +52,11 @@
       "name": "scope",
       "source": "./plugins/scope",
       "description": "Turn meeting notes into a clear project scope: what the client asked for, what already exists, what is too vague to estimate, and the questions to ask the client."
+    },
+    {
+      "name": "issues",
+      "source": "./plugins/issues",
+      "description": "Review every open issue in the Alpha One issue tracker: screenshots read, already-fixed check, bug causes found in the code, feature requests weighed with you one at a time, then fix and resolve what you approve."
     }
   ]
 }

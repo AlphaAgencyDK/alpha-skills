@@ -12,6 +12,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `tasks` | Goes through your open Alpha One tasks: clears dead ones in bulk, then one at a time, overdue first. |
 | `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
 | `scope` | Turns sales-meeting notes into a scope a developer can estimate from, plus the questions the client still has to answer. |
+| `issues` | Reviews every open issue in Alpha One's issue tracker: reads the screenshots, finds the cause of bugs in the code, weighs feature requests with you one at a time, then fixes and resolves what you approve. |
 | `voice-setup` | Helps you build your *own* writing skills from your real messages: Slack voice, email voice, and an `/update` command. |
 
 ## Examples
@@ -232,6 +233,23 @@ and again later to refresh.
 
 **Requirements:** the Alpha One MCP server (`alphaone`) with Slack and Google connected under
 Alpha One → Settings → Integrations.
+
+## Plugin: issues
+
+```
+/plugin install issues@alpha-skills
+```
+
+`/issues:issues` (or `/issues:issues bugs`, `features`, or one issue's title), or just *"go through
+the issues"*. Reads every open issue in Alpha One with its screenshot and comments, checks whether
+it is already fixed and live, finds the cause of each bug in the code, and walks feature requests
+with you one at a time (good, bad, estimate, recommendation). Ends with one plan; on your go it
+fixes, deploys and resolves the issues, which tells each reporter in Alpha One and on Slack.
+Nothing is changed before you approve the plan.
+
+**Requirements:** the Alpha One MCP server (`alphaone`) and a local checkout of the Alpha One repo
+(asked for once, saved in `~/.claude/alpha-skills/issues.json`). Changing an issue's status needs
+the admin role; without it you can still review and plan.
 
 ## Maintaining
 

@@ -1,0 +1,11 @@
+{
+  "name": "issues",
+  "description": "Review every open issue in the Alpha One issue tracker: read each with its screenshot, check if it is already fixed, find the cause of bugs in the code, weigh feature requests with you one at a time, then fix what you approve and resolve the issues.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["issues", "alpha-one", "bugs", "triage", "planning"]
+}
