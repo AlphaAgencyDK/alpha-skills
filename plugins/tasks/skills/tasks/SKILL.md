@@ -1,6 +1,6 @@
 ---
 name: tasks
-description: Triage the user's open Alpha One tasks in one queue — clear stale and done tasks in bulk, then walk the rest one task at a time (overdue first) with a one-word action per task: do it now, reschedule, reassign, comment, close, log time. Use when the user types /tasks or /tasks:tasks, or says "go through my tasks", "what's on my plate", "what's overdue", "clean up my tasks", "next task".
+description: Triage the user's open Alpha One tasks in one queue — clear stale and done tasks in bulk, then walk the rest one task at a time (priority tasks with no date first, then overdue, high priority before low within each group) with a one-word action per task: do it now, reschedule, reassign, comment, close, log time. Use when the user types /tasks or /tasks:tasks, or says "go through my tasks", "what's on my plate", "what's overdue", "clean up my tasks", "next task".
 ---
 
 # /tasks [overdue | today | week | <project> | <person>]
@@ -29,8 +29,12 @@ If no Alpha One tools exist, stop and tell the user to add the server: `claude m
 - `tasks_list` with `assignee: "me"` (or the named person / `project`), `limit: 200`. Use `due_before` for `overdue` / `today` / `week`. The parameter for a title search is `search`, not `query`: an unknown parameter is ignored and returns the unfiltered list, which looks like a result.
 - `tasks_list` cannot page. If it returns exactly the limit, say so and narrow by project or date rather than presenting a partial list as complete.
 
-Then show a compact overview, one line per task: `#number · project · title · status · due (or "no date") · last activity`.
-Groups in this order: **Overdue**, **Due this week**, **Later**, **No due date**. Give the count per group up top.
+Then show a compact overview, one line per task: `#number · priority · project · title · status · due (or "no date") · last activity`.
+Groups in this order: **Priority, no due date**, **Overdue**, **Due this week**, **Later**, **No due date**. Give the count per group up top.
+
+**Priority.** Alpha One task priority runs Low < Normal < Medium < High; Normal is the default every task gets (a null also means Normal). `tasks_list` returns it in the `priority` field.
+- **Priority, no due date** holds the tasks with no due date and priority Medium or High. They go at the very top: someone flagged them, but nothing dates them, so they never come up on their own. Low and Normal tasks without a date stay in **No due date**.
+- Inside every group, sort by priority (High, Medium, Normal, Low), then by due date (oldest first).
 
 ## 2. Clear the noise (one confirmation)
 Propose one list of tasks that look finished or dead, with a one-line reason each, and close them all on a single yes:
@@ -45,7 +49,7 @@ Closing: `task_update` with `status: "Done"` and `confirm: true` (the run is the
 Anything you're unsure about stays open and goes into step 3.
 
 ## 3. Walk the rest, one at a time
-Overdue first (oldest due date first), then this week, then the rest. Before showing a task, read it with `task_get` (description, todos, latest comments, budget, recurrence). Never summarise a task from its title.
+In the overview order: priority tasks without a date first, then overdue, then this week, then the rest; inside each group High before Medium before Normal before Low, then oldest due date first. Before showing a task, read it with `task_get` (description, todos, latest comments, budget, recurrence). Never summarise a task from its title.
 
 For each task show four lines:
 1. `#number · title`: project / client, status, due date (and how overdue).
@@ -59,6 +63,7 @@ Then one recommended action, chosen from:
 | `do it` / `start` | Status In progress, then actually do the work in this session (code, mail, research). Afterwards offer to wrap it up (comment, close, log time). |
 | `<date>` / `friday` / `next week` | `task_update` `due_date` (relative dates in the timezone). If the task only needs a planned day, use `working_date` and leave the deadline. |
 | `give to <person>` | `resolve` the person (ask if several match), then `task_update` `assignee` + `confirm: true`, plus a short handover comment (what's left, where things are). |
+| `high` / `medium` / `normal` / `low` | `task_update` `priority` (`High`, `Medium`, `Normal`, `Low`). A flagged task with no date: suggest a date too. |
 | `comment <text>` | `task_comment`, in the task's language. |
 | `close` | Short comment on what was done, then close. Ask about recurrence if it recurs. |
 | `log <time>` | `time_log` on the task's budget; no budget → `budget_health` for the client, Ad-Hoc budget. Short description, `date: today`. |
