@@ -12,8 +12,8 @@ reach them. Do this test for every design.
      eye and show the subject.
    - Can you see the product clearly? A product you have to search for is a fail.
    - Is the offer obvious (how much, on what)?
-2. **"Does it look professionally made?"** Their harshest comment on one of our banners was
-   that it looked like badly prompted AI mixed with Paint. Look for: products that look pasted
+2. **"Does it look professionally made?"** A banner that looks machine-made or pasted
+   together fails at once. Look for: products that look pasted
    on, light and shadows that do not match, tiny products on a strong colour, cheap effects,
    uneven spacing. If something looks off to you, it will look off to them.
 3. **"Does it fit the weather here right now?"** They notice summer clothes in December and

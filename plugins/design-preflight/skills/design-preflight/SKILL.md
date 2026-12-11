@@ -16,12 +16,13 @@ Be exact and honest. Do not be polite about errors, but always be kind to the pe
 
 ## How to talk to the designer
 
-The designer works in English as a second language and does not read Danish, Swedish or Finnish.
+Write for a designer who may work in English as a second language and may not read Danish,
+Swedish or Finnish.
 - Short sentences. Simple words. No idioms, no jokes, no long paragraphs.
 - Every fix says **which file, where on the image, what is wrong, what to do**. Never "make it
   better" or "check the text". Bad: "The text is small." Good: "1080x1920, bottom line 'Frem til
   jul, så længe lager haves': letters are too small on a phone. Make them about 2x bigger."
-- Give target-language text as exact copy-paste in quotes, and tell her to copy, not retype.
+- Give target-language text as exact copy-paste in quotes, and say to copy it, not retype it.
 - Start with one line about what is good (true things only), then the fixes.
 - Never say "AI made this" as an insult. Say what looks wrong and how to fix it.
 - If you are not sure, say "check" and why. Do not invent problems to look thorough.
@@ -58,7 +59,8 @@ Work with what this session has:
 
 ## 2. Measure
 
-Run `inspect.py` on the folder. For print files add `--print A5` (or the real size, e.g.
+Run `inspect.py` on the folder. It skips subfolders named `Old` and prints where it saved
+the previews (a new temporary folder unless you pass `--out`). For print files add `--print A5` (or the real size, e.g.
 `--print 600x800mm`). Then **look at** the outputs: every `__phone.png`, every `__safezone.png`
 and `contact_sheet.png`, and every original file at full size.
 
@@ -89,7 +91,7 @@ Before the verdict, ask yourself these and answer each in one line in your head.
 designer only the ones you cannot answer from the task, and at most three:
 - Who sees this, on what screen or at what distance, and for how long?
 - What is the one thing they must understand in one second? Do they?
-- Is every word on the image copied from the task? Which word did the designer type herself?
+- Is every word on the image copied from the task? Which word did the designer type by hand?
 - Would the client recognise their own shop, products, people and colours?
 - What would a Danish customer find strange here (weather, landscape, clothes, language)?
 - If a partner saw this between two other posts in their feed, what would they say first?
@@ -134,7 +136,7 @@ Attach or show the safe-zone and phone previews for the findings they prove.
 
 When the designer has fixed and re-exported, run the full check again on the whole folder,
 not only the changed files (old versions left in the folder and untouched files are a known
-problem). When READY, give her the delivery note to paste as the task comment with the Drive link:
+problem). When READY, give the designer the delivery note to paste as the task comment with the Drive link:
 
 ```
 Preflight: READY (<date>)
@@ -145,10 +147,10 @@ Not checked: <list or "nothing">
 <Drive folder link>
 ```
 
-If she decides to deliver with a MUST FIX still open (for example the brief is wrong), the note
+If the designer decides to deliver with a MUST FIX still open (for example the brief is wrong), the note
 must say **"Preflight: NOT READY - delivered anyway because <reason>"** and list the open
-items. Never write READY when it is not. Post the comment with `task_comment` only if she asks
-you to; otherwise she posts it herself.
+items. Never write READY when it is not. Post the comment with `task_comment` only if the designer
+asks you to; otherwise they post it themselves.
 
 ## Never
 

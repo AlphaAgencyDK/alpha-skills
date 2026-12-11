@@ -14,6 +14,9 @@ every embedded image at its printed size.
 Usage:
   python inspect.py <file-or-folder> [...] [--out DIR] [--print A5|A4|A3|<w>x<h>mm]
 
+Subfolders named "Old" (any case) are skipped: that is where old versions belong.
+Previews go to a new temporary folder unless --out is given; the path is printed.
+
 --print gives the physical size of image files that will be printed, so the effective
 DPI can be checked (300 is the normal target; very large banners can be lower).
 
@@ -24,6 +27,7 @@ import argparse
 import json
 import os
 import sys
+import tempfile
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -32,6 +36,8 @@ except ImportError:
     sys.exit(2)
 
 Image.MAX_IMAGE_PIXELS = None
+
+OLD_DIRS = {"old"}
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".gif", ".bmp"}
 
@@ -138,8 +144,8 @@ def contact_sheet(items, path):
     return True
 
 
-def inspect_image(path, out_dir, print_mm):
-    info = {"file": os.path.basename(path), "path": path, "kind": "image",
+def inspect_image(path, label, stem, out_dir, print_mm):
+    info = {"file": label, "path": path, "kind": "image",
             "bytes": os.path.getsize(path), "flags": []}
     try:
         im = Image.open(path)
@@ -155,7 +161,10 @@ def inspect_image(path, out_dir, print_mm):
         info["flags"].append("over 30 MB: Meta will refuse it")
     if im.mode == "CMYK":
         info["flags"].append("CMYK: fine for print, wrong for screen/ads (colours shift). Export RGB for digital")
-    if "A" in im.getbands() and im.getchannel("A").getextrema()[0] < 255:
+    transparent = "transparency" in im.info
+    if not transparent and "A" in im.getbands():
+        transparent = im.getchannel("A").getextrema()[0] < 255
+    if transparent:
         info["flags"].append("has transparent areas: check it looks right on white AND dark backgrounds")
     if print_mm:
         wi, hi = print_mm[0] / 25.4, print_mm[1] / 25.4
@@ -166,7 +175,6 @@ def inspect_image(path, out_dir, print_mm):
         if eff < 300:
             info["flags"].append(f"only {round(eff)} dpi at {print_mm[0]:g}x{print_mm[1]:g} mm - "
                                  "300 is the normal target (large banners: ask the printer)")
-    stem = os.path.splitext(info["file"])[0]
     pp = os.path.join(out_dir, f"{stem}__phone.png")
     phone_preview(im, pp)
     info["phone_preview"] = pp
@@ -177,8 +185,44 @@ def inspect_image(path, out_dir, print_mm):
     return info
 
 
-def inspect_pdf(path):
-    info = {"file": os.path.basename(path), "path": path, "kind": "pdf",
+def font_embedded(f):
+    """True when the font's glyphs are in the PDF. Type0 fonts keep the descriptor on the
+    descendant font; Type3 fonts are drawn by the PDF itself."""
+    sub = f.get("/Subtype")
+    if sub == "/Type3":
+        return True
+    if sub == "/Type0":
+        desc_fonts = f.get("/DescendantFonts")
+        if desc_fonts:
+            desc_fonts = desc_fonts.get_object()
+            if len(desc_fonts):
+                f = desc_fonts[0].get_object()
+    desc = f.get("/FontDescriptor")
+    if not desc:
+        return False
+    desc = desc.get_object()
+    return any(k in desc for k in ("/FontFile", "/FontFile2", "/FontFile3"))
+
+
+def collect_fonts(res, fonts, seen):
+    """Fonts in a resource dictionary and in every form XObject inside it."""
+    if not res:
+        return
+    res = res.get_object()
+    if id(res) in seen:
+        return
+    seen.add(id(res))
+    for f in (res.get("/Font") or {}).values():
+        f = f.get_object()
+        fonts.add((str(f.get("/BaseFont")), font_embedded(f)))
+    for x in (res.get("/XObject") or {}).values():
+        x = x.get_object()
+        if x.get("/Subtype") == "/Form":
+            collect_fonts(x.get("/Resources"), fonts, seen)
+
+
+def inspect_pdf(path, label):
+    info = {"file": label, "path": path, "kind": "pdf",
             "bytes": os.path.getsize(path), "flags": []}
     try:
         from pypdf import PdfReader
@@ -216,18 +260,12 @@ def inspect_pdf(path):
             pg["check_images"] = low
         pages.append(pg)
     info["pages"] = pages
-    fonts = set()
+    fonts, seen = set(), set()
     try:
         for p in r.pages:
-            res = p.get("/Resources") or {}
-            fdict = res.get("/Font") or {}
-            for f in fdict.values():
-                f = f.get_object()
-                desc = f.get("/FontDescriptor")
-                embedded = bool(desc and any(k in desc.get_object() for k in ("/FontFile", "/FontFile2", "/FontFile3")))
-                fonts.add((str(f.get("/BaseFont")), embedded))
-    except Exception:
-        pass
+            collect_fonts(p.get("/Resources"), fonts, seen)
+    except Exception as e:
+        info["flags"].append(f"could not read all fonts: {e}")
     not_emb = [n for n, e in fonts if not e]
     if not_emb:
         info["flags"].append("fonts NOT embedded: " + ", ".join(sorted(not_emb)) + " (embed or outline them)")
@@ -235,39 +273,58 @@ def inspect_pdf(path):
 
 
 def collect(paths):
-    files = []
+    """(path, label) for every file; label is the path relative to the folder given.
+    Also returns the "Old" folders that were skipped."""
+    files, old = [], []
     for p in paths:
         if os.path.isdir(p):
-            for root, _, names in os.walk(p):
+            for root, dirs, names in os.walk(p):
+                for d in sorted(dirs):
+                    if d.lower() in OLD_DIRS:
+                        old.append(os.path.relpath(os.path.join(root, d), p))
+                dirs[:] = sorted(d for d in dirs if d.lower() not in OLD_DIRS)
                 for n in sorted(names):
-                    files.append(os.path.join(root, n))
+                    full = os.path.join(root, n)
+                    files.append((full, os.path.relpath(full, p).replace(os.sep, "/")))
         else:
-            files.append(p)
-    return files
+            files.append((p, os.path.basename(p)))
+    return files, old
+
+
+def preview_stem(label, used):
+    """A file-name-safe stem that is unique across subfolders."""
+    stem = os.path.splitext(label)[0].replace("/", "__")
+    base, n = stem, 2
+    while stem.lower() in used:
+        stem, n = f"{base}_{n}", n + 1
+    used.add(stem.lower())
+    return stem
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--out", default=None, help="folder for previews (default: ./preflight-out)")
+    ap.add_argument("--out", default=None, help="folder for previews (default: a new temporary folder)")
     ap.add_argument("--print", dest="print_size", default=None, help="physical print size, e.g. A5 or 600x800mm")
     a = ap.parse_args()
 
-    out_dir = a.out or os.path.join(os.getcwd(), "preflight-out")
+    out_dir = a.out or tempfile.mkdtemp(prefix="preflight-")
     os.makedirs(out_dir, exist_ok=True)
     print_mm = parse_print(a.print_size)
 
-    results, skipped = [], []
-    for f in collect(a.paths):
-        if os.path.abspath(f).startswith(os.path.abspath(out_dir)):
+    results, skipped, used = [], [], set()
+    files, old_dirs = collect(a.paths)
+    out_abs = os.path.abspath(out_dir) + os.sep
+    for f, label in files:
+        if os.path.abspath(f).startswith(out_abs):
             continue
         ext = os.path.splitext(f)[1].lower()
         if ext in IMAGE_EXT:
-            results.append(inspect_image(f, out_dir, print_mm))
+            results.append(inspect_image(f, label, preview_stem(label, used), out_dir, print_mm))
         elif ext == ".pdf":
-            results.append(inspect_pdf(f))
+            results.append(inspect_pdf(f, label))
         else:
-            skipped.append(os.path.basename(f))
+            skipped.append(label)
 
     if not results:
         print("No image or PDF files found.")
@@ -297,6 +354,8 @@ def main():
             print(f"    ! {fl}")
     if skipped:
         print(f"\nNot checked (not an image or PDF): {', '.join(skipped)}")
+    if old_dirs:
+        print(f"\nSkipped old-version folders: {', '.join(old_dirs)}")
     if has_sheet:
         print(f"\nContact sheet: {sheet}")
     with open(os.path.join(out_dir, "report.json"), "w", encoding="utf-8") as fh:
