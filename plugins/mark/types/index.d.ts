@@ -1,4 +1,4 @@
-export type MarkState = 'queued' | 'working' | 'review' | 'fixed' | 'needs-input' | 'skipped'
+export type MarkState = 'queued' | 'working' | 'review' | 'fixed' | 'answered' | 'needs-input' | 'skipped'
 
 export type Mark = {
   id: string

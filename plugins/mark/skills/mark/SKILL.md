@@ -1,9 +1,9 @@
 ---
 name: mark
-description: Screen-mark bug capture with auto-fixing (Windows). Starts a global hotkey (Ctrl+Alt+B) that opens a full-screen overlay where the user boxes problem areas on any screen or app and types a short note; every mark lands in this session as a bugfix todo, and Claude, as orchestrator, dispatches parallel fixer agents, integrates their fixes, and shows each mark's status in a live "Bug marks" pane. Use when the user types /mark (start), /mark once, /mark list, /mark stop, or says "let me mark bugs on screen", "I'll point out the bugs", "start bug marking".
+description: Screen-mark bug capture with auto-fixing (Windows). Starts a global hotkey (Ctrl+Alt+B) that opens a full-screen overlay where the user boxes problem areas on any screen or app and types a short note; every mark lands in this session as a todo (a bug, a change, or a question about what's on screen), and Claude, as orchestrator, dispatches parallel fixer agents, integrates their fixes, answers questions in the chat, and shows each mark's status in a live "Bug marks" pane. Use when the user types /mark (start), /mark once, /mark list, /mark stop, or says "let me mark bugs on screen", "I'll point out the bugs", "start bug marking".
 ---
 
-# /mark: box it, note it, it gets fixed
+# /mark: box it, note it, it gets fixed (or answered)
 
 **Windows only** (the overlay is a WinForms window compiled by Windows PowerShell 5.1; the watcher needs Git Bash, which Claude Code on Windows already uses). On macOS or Linux, say it isn't supported and stop.
 
@@ -46,10 +46,11 @@ Every mark has one state, kept in `<dir>/status.json` as `{ "<id>": { "state", "
 | `working` | a fixer agent is on it | "agent on ProductList.tsx" |
 | `review` | the agent reported back and you are reviewing or integrating | "reviewing a1b2c3d" |
 | `fixed` | integrated into the main tree | "fixed in a1b2c3d: hover shadow removed" |
+| `answered` | a question mark, answered in the chat | the answer in a few words |
 | `needs-input` | you asked the user a question | the question, short |
 | `skipped` | not a bug, a duplicate, or won't fix | why |
 
-Also tick the line in `todo.md` when a mark is fixed, so the markdown record stays in step.
+Also tick the line in `todo.md` when a mark is fixed or answered, so the markdown record stays in step.
 
 **Re-arm** the Monitor quietly every time it expires while the listener runs (`-Mode status` says RUNNING). Marks saved while it was down are not lost: the watcher emits every mark without a `.seen` file.
 On `LISTENER-STOPPED` or `LISTENER-MOVED`, don't re-arm. Say so in one line.
@@ -59,10 +60,12 @@ On `LISTENER-STOPPED` or `LISTENER-MOVED`, don't re-arm. Say so in one line.
 1. Read `<dir>/<id>.json`, then its `image` (crop with numbered red boxes). Read `screen` (the whole monitor) too when the crop lacks context. `window` is the foreground window title (browser page title, app).
 2. Locate it: work out which app, page and component this is. For a web app in this repo, map the page or route to source files with Grep/Glob. If the title is a browser page and the URL matters, look it up with the Claude in Chrome tools if they're connected (`tabs_context_mcp`, read-only).
 3. Triage:
-   - **Clear and code-fixable:** dispatch a fixer (step 4).
+   - **Question** (the note starts with `?`, or asks something rather than asking for a change: "what is this?", "why does this show 0?", "where does this data come from?"): answer it yourself in the chat, no fixer agent. Look in the code, data or page as needed. Open with `#<id>` and keep it short. Set `answered` (detail: the answer in a few words) and tick its `todo.md` line as `- [x] #<id> ... (answered)`. If the answer shows a real bug or the user then asks for a change, treat the mark as a fix from here (set `working`, dispatch). Never edit code for a question on your own initiative.
+   - **Clear and code-fixable** (a bug, or a change or tweak the note asks for): dispatch a fixer (step 4).
    - **Ambiguous** (note unclear, can't tell what's wrong): ask the user one short question, set `needs-input`, and don't block the other marks.
    - **Same area as a running agent:** send it to that agent with SendMessage instead of starting a new one, so two agents don't edit the same file.
    - **Not a code bug** (content, data, config): say what it is and handle it directly or ask.
+   - **Too big for one mark** (a new feature or a redesign rather than a fix or tweak): say so, set `needs-input`, and suggest doing it as a normal request in the chat.
 4. Dispatch a fixer with the Agent tool (`subagent_type: general-purpose`). In a git repo set `isolation: "worktree"`, so parallel fixers can't trample each other or the shared tree. Run at most **4** at once and queue the rest in order. Brief it like a peer, self-contained:
    - the note verbatim, the absolute image paths (it should Read them), the window title
    - the files you already located, plus the project's UI/convention rules that apply (from its CLAUDE.md)
@@ -83,9 +86,11 @@ On `LISTENER-STOPPED` or `LISTENER-MOVED`, don't re-arm. Say so in one line.
 
 ## Finish (`/mark stop`)
 
-Stop the listener and the Monitor, and wait for running fixers (or ask whether to abandon them). Run the final build and commit/push per the project rules. Then report a table: id, note, outcome (fixed sha / needs input / skipped + why). Ask before deploying.
+Stop the listener and the Monitor, and wait for running fixers (or ask whether to abandon them). Run the final build and commit/push per the project rules. Then report a table: id, note, outcome (fixed sha / answered / needs input / skipped + why). Ask before deploying.
 
 ## Notes
+
+- Questions and fixes can be mixed in one session: the user can box things and ask "what is this?" one after another, while bugs marked in between still go to fixers.
 
 - Marks work over any app (browser, VS Code, desktop), not only Chrome. Multi-monitor and DPI scaling are handled (per-monitor DPI aware).
 - `/mark once` from a tool call may open without keyboard focus. If typing doesn't land, click the text box. The hotkey path has focus.

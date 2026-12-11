@@ -15,7 +15,7 @@ const marksAtom = atom({ plugin: 'mark', key: 'marks' } as const, [] as Mark[], 
   shape: 'marks-1',
 })
 
-const STATES: MarkState[] = ['queued', 'working', 'review', 'fixed', 'needs-input', 'skipped']
+const STATES: MarkState[] = ['queued', 'working', 'review', 'fixed', 'answered', 'needs-input', 'skipped']
 
 const LABEL: Record<MarkState, string> = {
   'needs-input': 'NEEDS INPUT',
@@ -23,6 +23,7 @@ const LABEL: Record<MarkState, string> = {
   review: 'REVIEW',
   queued: 'QUEUED',
   fixed: 'FIXED',
+  answered: 'ANSWERED',
   skipped: 'SKIPPED',
 }
 
@@ -32,6 +33,7 @@ const COLOR: Record<MarkState, string> = {
   review: 'suggestion',
   queued: 'text',
   fixed: 'success',
+  answered: 'success',
   skipped: 'inactive',
 }
 
@@ -42,7 +44,8 @@ const ORDER: Record<MarkState, number> = {
   review: 2,
   queued: 3,
   fixed: 4,
-  skipped: 5,
+  answered: 5,
+  skipped: 6,
 }
 
 type StatusFile = Record<string, { state: MarkState; detail?: string }>
@@ -124,7 +127,7 @@ export const register: Register = on => {
     await $.tool.register({
       name: 'mark_status',
       description:
-        'Set the status of a /mark bug in the Bug marks pane: queued, working (fixer agent running), review (agent done, orchestrator reviewing/integrating), fixed, needs-input (waiting on the user), skipped. detail = one short line (e.g. "agent on ProductList.tsx", "fixed in a1b2c3d", the question asked).',
+        'Set the status of a /mark bug in the Bug marks pane: queued, working (fixer agent running), review (agent done, orchestrator reviewing/integrating), fixed, answered (a question mark, answered in the chat), needs-input (waiting on the user), skipped. detail = one short line (e.g. "agent on ProductList.tsx", "fixed in a1b2c3d", the question asked).',
       inputSchema: {
         type: 'object',
         properties: {
@@ -190,8 +193,8 @@ export const register: Register = on => {
       (a, b) => ORDER[a.state] - ORDER[b.state] || a.id.localeCompare(b.id),
     )
     const count = (s: MarkState) => marks.filter(m => m.state === s).length
-    const open = marks.length - count('fixed') - count('skipped')
-    const summary = `${open} open · ${count('working')} working · ${count('needs-input')} need input · ${count('fixed')} fixed`
+    const open = marks.length - count('fixed') - count('answered') - count('skipped')
+    const summary = `${open} open · ${count('working')} working · ${count('needs-input')} need input · ${count('fixed')} fixed${count('answered') ? ` · ${count('answered')} answered` : ''}`
 
     return (
       <Box flexDirection="column">
@@ -202,7 +205,7 @@ export const register: Register = on => {
           </Text>
         )}
         {marks.map(m => {
-          const done = m.state === 'fixed' || m.state === 'skipped'
+          const done = m.state === 'fixed' || m.state === 'answered' || m.state === 'skipped'
           return (
             <Box key={m.id} flexDirection="column" marginTop={1}>
               <Button

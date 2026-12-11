@@ -1,12 +1,18 @@
 {
   "name": "mark",
-  "description": "Box bugs anywhere on your screen with a hotkey and a short note; each mark becomes a todo in your Claude session, parallel fixer agents fix them, and a live pane shows the status of every mark. Windows only.",
+  "description": "Box bugs, tweaks or questions anywhere on your screen with a hotkey and a short note; each mark becomes a todo in your Claude session, parallel fixer agents fix them, questions get answered in the chat, and a live pane shows the status of every mark. Windows only.",
   "author": {
     "name": "Alpha Agency",
     "url": "https://alphaagency.ai"
   },
   "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
   "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
-  "keywords": ["bugs", "screenshot", "qa", "agents", "pane"],
+  "keywords": [
+    "bugs",
+    "screenshot",
+    "qa",
+    "agents",
+    "pane"
+  ],
   "types": "./types/index.d.ts"
 }
