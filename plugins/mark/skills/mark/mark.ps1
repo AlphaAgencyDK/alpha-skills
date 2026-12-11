@@ -1,7 +1,7 @@
 <#
   ScreenMark - box areas of the screen, add a note; each mark becomes a bug todo.
 
-  mark.ps1 -Mode start  -Dir <folder> [-Hotkey Ctrl+Alt+B]   start the background hotkey listener
+  mark.ps1 -Mode start  -Dir <folder> [-Hotkey Ctrl+Shift+B]   start the background hotkey listener
   mark.ps1 -Mode once   -Dir <folder>                        open the overlay right now (blocks)
   mark.ps1 -Mode stop                                        stop the listener
   mark.ps1 -Mode status                                      is it running, and for which folder
@@ -11,7 +11,7 @@ param(
   [ValidateSet('once', 'start', 'stop', 'status', 'listen', 'selftest')]
   [string]$Mode = 'once',
   [string]$Dir,
-  [string]$Hotkey = 'Ctrl+Alt+B'
+  [string]$Hotkey = 'Ctrl+Shift+B'
 )
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $env:USERPROFILE '.claude\marks'

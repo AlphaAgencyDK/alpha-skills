@@ -201,7 +201,7 @@ export const register: Register = on => {
         <Text bold>{summary}</Text>
         {marks.length === 0 && (
           <Text dimColor>
-            {dir ? 'No marks yet. Press Ctrl+Alt+B, box the bug, type a note, Enter.' : 'Run /mark to start a session.'}
+            {dir ? 'No marks yet. Press Ctrl+Shift+B, box the bug, type a note, Enter.' : 'Run /mark to start a session.'}
           </Text>
         )}
         {marks.map(m => {

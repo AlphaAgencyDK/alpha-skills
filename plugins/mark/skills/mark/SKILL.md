@@ -1,6 +1,6 @@
 ---
 name: mark
-description: Screen-mark bug capture with auto-fixing (Windows). Starts a global hotkey (Ctrl+Alt+B) that opens a full-screen overlay where the user boxes problem areas on any screen or app and types a short note; every mark lands in this session as a todo (a bug, a change, or a question about what's on screen), and Claude, as orchestrator, dispatches parallel fixer agents, integrates their fixes, answers questions in the chat, and shows each mark's status in a live "Bug marks" pane. Use when the user types /mark (start), /mark once, /mark list, /mark stop, or says "let me mark bugs on screen", "I'll point out the bugs", "start bug marking".
+description: Screen-mark bug capture with auto-fixing (Windows). Starts a global hotkey (Ctrl+Shift+B) that opens a full-screen overlay where the user boxes problem areas on any screen or app and types a short note; every mark lands in this session as a todo (a bug, a change, or a question about what's on screen), and Claude, as orchestrator, dispatches parallel fixer agents, integrates their fixes, answers questions in the chat, and shows each mark's status in a live "Bug marks" pane. Use when the user types /mark (start), /mark once, /mark list, /mark stop, or says "let me mark bugs on screen", "I'll point out the bugs", "start bug marking".
 ---
 
 # /mark: box it, note it, it gets fixed (or answered)
@@ -21,7 +21,7 @@ Marks and the listener's log and pid live in `~/.claude/marks/`.
 
 | Typed | Do |
 |---|---|
-| `/mark` or `/mark start [hotkey]` | Start the session (below). Default hotkey is `Ctrl+Alt+B`. |
+| `/mark` or `/mark start [hotkey]` | Start the session (below). Default hotkey is `Ctrl+Shift+B`. It takes over that key everywhere while the listener runs (Chrome's and Edge's bookmarks-bar toggle, VS Code's Run Build Task); `/mark stop` gives it back. |
 | `/mark once` | `-Mode once -Dir <session dir>` with a 600000 ms timeout; it blocks until the user saves. Then handle the printed `MARK <json>` like an event. |
 | `/mark list` | Show the marks as a table: id, note, state, from `status.json` plus the `<id>.json` files. The live view is the **Bug marks** pane (`/mark-pane` reopens it). |
 | `/mark stop` | `-Mode stop`, stop the Monitor (TaskStop), and give the final report (see Finish). |
@@ -30,7 +30,7 @@ Marks and the listener's log and pid live in `~/.claude/marks/`.
 ## Start
 
 1. Session dir: `~/.claude/marks/<cwd folder name>-<yyyyMMdd-HHmm>`, written as an absolute Windows path with forward slashes (e.g. `C:/Users/<you>/.claude/marks/myapp-20261211-1405`). If this conversation already has one, reuse it.
-2. `-Mode start -Dir "<session dir>" [-Hotkey <hotkey>]`. It prints `LISTENING ...` or `FAILED: ...`. On failure, report the reason (e.g. the hotkey is taken) and offer another hotkey (`Ctrl+Alt+M`, `Ctrl+Shift+F9`).
+2. `-Mode start -Dir "<session dir>" [-Hotkey <hotkey>]`. It prints `LISTENING ...` or `FAILED: ...`. On failure, report the reason (e.g. the hotkey is taken) and offer another hotkey (`Ctrl+Alt+B`, `Ctrl+Shift+F9`).
    Starting kills a listener that another session owns. That session's watcher then prints `LISTENER-MOVED`. Only one session receives marks at a time.
 3. Arm the Monitor: command `bash "<skill dir>/watch.sh" "<session dir>"`, `timeout_ms: 1800000`, description `screen marks`.
 4. Open the pane: call `mcp__mark__mark_session` with `{ dir: "<session dir>" }`. The tool comes from this plugin's pane mod. If it isn't available (mods turned off, or an app with no panes), skip this step and track status in `status.json` by hand (see Status).

@@ -242,7 +242,7 @@ Alpha One → Settings → Integrations.
 ```
 
 Start it with `/mark:mark` (or *"let me mark bugs on screen"*) in the repo you want fixed. Then,
-over any app or browser window, press **Ctrl+Alt+B**: the screen dims, you drag boxes around
+over any app or browser window, press **Ctrl+Shift+B**: the screen dims, you drag boxes around
 what's wrong, type a short note and press Enter (Esc cancels, right-click undoes a box). Each
 mark lands in the session straight away. Claude works out which code it is, sends a fixer agent
 on it (up to four in parallel, each in its own git worktree), reviews and integrates the fix,
