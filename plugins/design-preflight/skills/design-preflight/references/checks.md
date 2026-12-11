@@ -117,8 +117,7 @@ Judge against the **live dates** and the **market**. See the season table in
 
 ## 7. Craft and "looks AI-made"
 
-A partner described a failed banner as looking like "badly prompted AI mixed with Paint". These
-are the signs. Any one of them on the product or text is MUST FIX; on the background SHOULD FIX.
+A failed banner can look machine-made and pasted together at a glance. These are the signs. Any one of them on the product or text is MUST FIX; on the background SHOULD FIX.
 - **Pasted look**: hard or haloed cut-out edges, product without a shadow, light coming from a
   different side on product and background, product colours that do not match the scene.
 - **Perspective**: product and ground do not agree (seen: tyres on a road with a different
@@ -141,7 +140,8 @@ in a way a partner would notice, SHOULD FIX. If it is only a taste question, YOU
 
 - **Health clients** (clinics, chiropractors, physiotherapists, dentists, opticians, therapists):
   no patient testimonials or quotes, no before/after, no photo that shows or suggests a patient's
-  condition, no "offer now" pressure (flash sale, countdown), no video for social media. MUST FIX.
+  condition, no "offer now" pressure (flash sale, countdown). MUST FIX. Some health clients have
+  stricter own rules (for example no video): check their Usage rules.
 - **AI-generated realistic people or scenes**: tell the specialist in the delivery note that
   the image is AI-generated, so it can be labelled where required (EU rules on AI content and
   Meta's "AI info"). Product photos from the shop on an AI background count too.
