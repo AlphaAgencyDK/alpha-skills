@@ -13,6 +13,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
 | `scope` | Turns sales-meeting notes into a scope a developer can estimate from, plus the questions the client still has to answer. |
 | `issues` | Reviews every open issue in Alpha One's issue tracker: reads the screenshots, finds the cause of bugs in the code, weighs feature requests with you one at a time, then fixes and resolves what you approve. |
+| `mark` | Box bugs anywhere on your screen with a hotkey and a short note. Each mark becomes a todo, parallel agents fix them, and a live pane beside the chat shows each mark's status. Windows only. |
 | `voice-setup` | Helps you build your *own* writing skills from your real messages: Slack voice, email voice, and an `/update` command. |
 
 ## Examples
@@ -233,6 +234,28 @@ and again later to refresh.
 
 **Requirements:** the Alpha One MCP server (`alphaone`) with Slack and Google connected under
 Alpha One → Settings → Integrations.
+
+## Plugin: mark
+
+```
+/plugin install mark@alpha-skills
+```
+
+Start it with `/mark:mark` (or *"let me mark bugs on screen"*) in the repo you want fixed. Then,
+over any app or browser window, press **Ctrl+Alt+B**: the screen dims, you drag boxes around
+what's wrong, type a short note and press Enter (Esc cancels, right-click undoes a box). Each
+mark lands in the session straight away. Claude works out which code it is, sends a fixer agent
+on it (up to four in parallel, each in its own git worktree), reviews and integrates the fix,
+and asks you when a note is unclear. It builds and commits in batches per the repo's CLAUDE.md
+and never deploys without asking.
+
+A **Bug marks** pane beside the chat lists every mark with its status (queued, working, review,
+fixed, needs input, skipped) and updates live; press a row to open its screenshot, or type
+`/mark-pane` to reopen it. Say `/mark:mark stop` for the final report. Marks and screenshots are
+saved in `~/.claude/marks/`.
+
+**Requirements:** Windows (Windows PowerShell 5.1, which every Windows has). The pane needs
+Claude Code's mods turned on; without it the marks still work and status is kept in a file.
 
 ## Plugin: issues
 

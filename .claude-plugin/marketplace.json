@@ -57,6 +57,11 @@
       "name": "issues",
       "source": "./plugins/issues",
       "description": "Review every open issue in the Alpha One issue tracker: screenshots read, already-fixed check, bug causes found in the code, feature requests weighed with you one at a time, then fix and resolve what you approve."
+    },
+    {
+      "name": "mark",
+      "source": "./plugins/mark",
+      "description": "Box bugs anywhere on your screen with a hotkey and a note; parallel agents fix them while a live pane shows each mark's status. Windows only."
     }
   ]
 }
