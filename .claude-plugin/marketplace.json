@@ -62,6 +62,11 @@
       "name": "mark",
       "source": "./plugins/mark",
       "description": "Box bugs, tweaks or questions anywhere on your screen with a hotkey and a note; parallel agents fix them, questions get answered, and a live pane shows each mark's status. Windows only."
+    },
+    {
+      "name": "design-preflight",
+      "source": "./plugins/design-preflight",
+      "description": "Grill and audit finished graphics before delivery: every file against the task, phone test, safe zones, season, brand, Scandinavian style and print. READY / NOT READY with fixes in simple English."
     }
   ]
 }

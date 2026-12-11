@@ -14,6 +14,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `scope` | Turns sales-meeting notes into a scope a developer can estimate from, plus the questions the client still has to answer. |
 | `issues` | Reviews every open issue in Alpha One's issue tracker: reads the screenshots, finds the cause of bugs in the code, weighs feature requests with you one at a time, then fixes and resolves what you approve. |
 | `mark` | Box bugs, tweaks or questions anywhere on your screen with a hotkey and a short note. Agents fix the bugs and tweaks in parallel, questions get answered in the chat, and a live pane beside the chat shows each mark's status. Windows only. |
+| `design-preflight` | Grills and audits a designer's finished graphics before they go to marketing, the client or the partners: every file against the task, phone test, safe zones, season, brand, Scandinavian style and print. Verdict and fixes in simple English. |
 | `voice-setup` | Helps you build your *own* writing skills from your real messages: Slack voice, email voice, and an `/update` command. |
 
 ## Examples
@@ -274,6 +275,30 @@ Nothing is changed before you approve the plan.
 **Requirements:** the Alpha One MCP server (`alphaone`) and a local checkout of the Alpha One repo
 (asked for once, saved in `~/.claude/alpha-skills/issues.json`). Changing an issue's status needs
 the admin role; without it you can still review and plan.
+
+## Plugin: design-preflight
+
+```
+/plugin install design-preflight@alpha-skills
+```
+
+Then say *"check my design"* with the Alpha One task link and the Drive folder, or type
+`/design-preflight:design-preflight`. Run it on every delivery before posting the link on the task.
+
+**Requirements:** the Alpha One MCP server for the task, Drive files and brand guidelines (without
+it, paste the task and upload the images). Python 3 with Pillow (`pip install pillow`) for exact sizes,
+DPI and the phone and safe-zone previews; `pypdf` is optional for print PDFs. Client-specific rules are
+read from each brand's **Usage rules** in Alpha One → Tools → Brand Guidelines, so they stay out of
+this public repo. Keep them there.
+
+```
+plugins/design-preflight/skills/design-preflight/
+├── SKILL.md                    workflow: collect → measure → check → grill → verdict → delivery note
+├── references/checks.md        every check, with the real errors behind it
+├── references/nordic-style.md  Scandinavian/European style, DA/SV/FI text rules, season table
+├── references/partner-lens.md  how the partners judge a live ad
+└── scripts/inspect.py          sizes, DPI, phone preview, 9:16 safe-zone overlay, contact sheet, PDF bleed/fonts
+```
 
 ## Maintaining
 

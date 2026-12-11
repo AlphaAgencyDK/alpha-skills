@@ -1,0 +1,11 @@
+{
+  "name": "design-preflight",
+  "description": "Grill and audit finished graphics before they go to marketing, the client or the partners: task match, exact text and prices, phone test, safe zones, season, brand, Scandinavian style and print readiness. READY / NOT READY with fixes in simple English.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["design", "graphics", "qa", "preflight", "ads", "print", "alpha-one"]
+}
