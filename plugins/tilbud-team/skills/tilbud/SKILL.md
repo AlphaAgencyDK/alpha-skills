@@ -1,6 +1,6 @@
 ---
 name: tilbud
-description: Make an Alpha Agency offer the way Jakob does — from an AlphaOne task, lead, client or meeting: gather notes and transcripts, ask the seller the open questions, estimate from similar past projects (estimate cards), the estimation guide, the Modulkatalog and the integration register, draft the tilbud as .md, send it to Q for review, then generate the tilbud + kravspecifikation PDFs and the mockup and post everything on the task. Use when someone types /tilbud or /tilbud-team:tilbud, or says "lav et tilbud (på … ud fra mødet)", "lav et prisoverslag", "lav en mockup til …", "make an offer/estimate/mockup for <client>", "hvad skal det koste", "estimate this". (Plain look-ups in past offers, like "hvad kostede det sidst vi lavede X", are answered with the estimates_* tools directly, without this whole flow.)
+description: Make an Alpha Agency offer the way Jakob does — from an AlphaOne task, lead, client or meeting: gather notes and transcripts, ask the seller the open questions, estimate from similar past projects (estimate cards), the estimation guide, the Modulkatalog and the integration register, draft the tilbud as .md, send it for review (Q, or Casper/Rasmus while Q is away), then generate the tilbud + kravspecifikation PDFs and the mockup and post everything on the task. Use when someone types /tilbud or /tilbud-team:tilbud, or says "lav et tilbud (på … ud fra mødet)", "lav et prisoverslag", "lav en mockup til …", "make an offer/estimate/mockup for <client>", "hvad skal det koste", "estimate this". (Plain look-ups in past offers, like "hvad kostede det sidst vi lavede X", are answered with the estimates_* tools directly, without this whole flow.)
 ---
 
 # /tilbud <AlphaOne task URL | lead | client | meeting>
@@ -42,6 +42,8 @@ Then ask **one question at a time**, each with your recommended answer so the se
 **Integrations:** for every third-party system, look it up with `integration_lookup` and use its tier A/B/C. If it's not in the register, it's tier C until someone has checked the vendor's API docs — check them now if they're public, and say what you found.
 
 ## 4. Estimate
+**Estimate AI-first.** We build with Claude Code, so a line takes a fraction of classic agency hours. Write raw AI-first hours, never a 1.5× buffer, contingency or "to be safe" hours (only if Rasmus or Casper ask for one). Cards from before 2026-10-28 are often buffered ×1.5: use their raw figure, not the buffered one, when you borrow from them.
+
 Write `internal-estimate.md` in the work folder:
 - **Similar projects used**: the 2–3 cards and which lines you borrowed.
 - **Reuse map**: what exists (built modules, AlphaCRM base, AlphaOne features) and where.
