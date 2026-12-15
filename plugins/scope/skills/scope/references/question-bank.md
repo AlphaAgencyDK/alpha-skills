@@ -45,7 +45,12 @@ Each section ends with **Size drivers**: the answers that move the estimate most
 - Hvor tit: med det samme, en gang i døgnet, eller når man trykker?
 - Har systemet et åbent API, og har kunden adgang til det? Kræver det et partnerprogram eller et gebyr?
 
-**Rule:** mark every integration "access unconfirmed" until someone has checked with the vendor. Some vendors only give API access through paid partner programmes, which can make an integration unprofitable or impossible.
+**Ask these three in the meeting for every system** (they decide whether the integration can be priced at all):
+1. Hvilket system og hvilket abonnement/pakke har I præcis?
+2. Hvem er jeres forhandler eller leverandør (dem vi skal spørge om API-adgang)?
+3. Kan I selv oprette en API-bruger eller -nøgle, eller skal leverandøren gøre det?
+
+**Rule:** mark every integration "access unconfirmed" until someone has checked with the vendor. Some vendors only give API access through paid partner programmes, which can make an integration unprofitable or impossible. In the scope brief, give each integration a tier: **A** we have built it before, **B** documented public API but new to us, **C** no API or unknown. A tier C integration is never a fixed price line, only an option after a short clarification.
 
 **Size drivers:** two-way sync, number of data types, vendor access.
 
