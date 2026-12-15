@@ -54,6 +54,11 @@
       "description": "Turn meeting notes into a clear project scope: what the client asked for, what already exists, what is too vague to estimate, and the questions to ask the client."
     },
     {
+      "name": "tilbud-team",
+      "source": "./plugins/tilbud-team",
+      "description": "Make and review offers (tilbud, kravspec, mockup) from similar past projects, the estimation guide, the Modulkatalog and integration tiers, read from the private estimates archive through Alpha One."
+    },
+    {
       "name": "issues",
       "source": "./plugins/issues",
       "description": "Review every open issue in the Alpha One issue tracker: screenshots read, already-fixed check, bug causes found in the code, feature requests weighed with you one at a time, then fix and resolve what you approve."

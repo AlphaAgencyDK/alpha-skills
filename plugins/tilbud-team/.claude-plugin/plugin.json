@@ -1,0 +1,11 @@
+{
+  "name": "tilbud-team",
+  "description": "Make and review Alpha Agency offers (tilbud, kravspecifikation, mockup) grounded in past estimates: similar past projects, the estimation guide, the Modulkatalog and integration tiers, read from the private estimates archive through the Alpha One MCP.",
+  "author": {
+    "name": "Alpha Agency",
+    "url": "https://alphaagency.ai"
+  },
+  "homepage": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "repository": "https://github.com/AlphaAgencyDK/alpha-skills",
+  "keywords": ["sales", "tilbud", "estimates", "proposals", "alpha-one"]
+}
