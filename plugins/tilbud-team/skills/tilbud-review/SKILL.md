@@ -1,6 +1,6 @@
 ---
 name: tilbud-review
-description: Review a draft Alpha Agency tilbud before it goes to the client — check hours against similar past projects, the Modulkatalog and the estimation guide, check integration tiers and clauses, scope wording, terms and the client-facing text, then give OK / CHANGES with concrete fixes; after approval, add the new estimate card to the archive and the Modulkatalog references. Use when someone types /tilbud-review or /tilbud-team:tilbud-review, or says "review this tilbud", "tjek tilbuddet", "kan vi stå inde for det her".
+description: Review a draft Alpha Agency tilbud before it goes to the client — check hours against similar past projects, the Modulkatalog and the estimation guide, check integration tiers and clauses, scope wording, terms and the client-facing text, then give OK / CHANGES with concrete fixes; after approval, add the new estimate card to the archive and the Modulkatalog references. Use when someone types /tilbud-review or /tilbud-team:tilbud-review, or says "review this tilbud", "tjek tilbuddet (på opgave …)", "kan vi stå inde for det her", or that an offer was sent and should be archived ("tilbuddet til … er sendt", "gem det i arkivet", "arkivér tilbuddet").
 ---
 
 # /tilbud-review <AlphaOne task | work folder | draft file>

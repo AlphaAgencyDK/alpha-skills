@@ -1,6 +1,6 @@
 ---
 name: tilbud
-description: Make an Alpha Agency offer the way Jakob does — from an AlphaOne task, lead, client or meeting: gather notes and transcripts, ask the seller the open questions, estimate from similar past projects (estimate cards), the estimation guide, the Modulkatalog and the integration register, draft the tilbud as .md, send it to Q for review, then generate the tilbud + kravspecifikation PDFs and the mockup and post everything on the task. Use when someone types /tilbud or /tilbud-team:tilbud, or says "lav et tilbud", "make an offer/estimate/mockup for <client>", "hvad skal det koste", "estimate this".
+description: Make an Alpha Agency offer the way Jakob does — from an AlphaOne task, lead, client or meeting: gather notes and transcripts, ask the seller the open questions, estimate from similar past projects (estimate cards), the estimation guide, the Modulkatalog and the integration register, draft the tilbud as .md, send it to Q for review, then generate the tilbud + kravspecifikation PDFs and the mockup and post everything on the task. Use when someone types /tilbud or /tilbud-team:tilbud, or says "lav et tilbud (på … ud fra mødet)", "lav et prisoverslag", "lav en mockup til …", "make an offer/estimate/mockup for <client>", "hvad skal det koste", "estimate this". (Plain look-ups in past offers, like "hvad kostede det sidst vi lavede X", are answered with the estimates_* tools directly, without this whole flow.)
 ---
 
 # /tilbud <AlphaOne task URL | lead | client | meeting>
