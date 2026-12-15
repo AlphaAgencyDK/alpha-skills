@@ -21,7 +21,7 @@ Tools (load with one tool search):
 - Alpha One MCP (`mcp__alphaone__*`): `estimates_list, estimates_search, estimates_get, estimates_save, integration_lookup, integration_upsert, whoami, resolve, get, query, task_get, task_attachments, task_attachment_read, task_comment, task_attachment_upload_start, meeting_notes_list, meeting_notes_get, sales_meetings_list, module_catalog, proposals_overview, lead_comment, get_drive_file_content`.
 - AlphaMCP (`mcp__AlphaMCP__*`): `draft_tilbud, generate_tilbud, draft_kravspecifikation, generate_kravspecifikation, mockup_create, mockup_publish`.
 
-If Alpha One is missing: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`. If AlphaMCP is missing, ask Q for the install link. Without them, stop after the estimate (step 4) and say what was skipped.
+If Alpha One is missing: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`. If AlphaMCP is missing: `claude mcp add --transport http AlphaMCP https://mcp.alphaagency.dk/mcp -s user`, then restart VS Code. Without them, stop after the estimate (step 4) and say what was skipped.
 
 **Work folder:** make or use a folder for this client (e.g. `Documents/tilbud/<client>`), and save every generated file there. Before writing anything, confirm the current folder belongs to this client.
 
@@ -54,7 +54,8 @@ Check every line against `module_catalog` (raw prices). If your line is far outs
 
 ## 5. Draft and review (mandatory)
 Call `draft_tilbud` with the agreed figures (exactly as written, no multiplier), with every integration in `integration_conditions`. Save the `.md`. Then **stop for review**:
-- Upload `internal-estimate.md` and the draft to the Alpha One task (`task_attachment_upload_start`), and draft a short task comment asking Q to review (`/tilbud-team:tilbud-review <task>`), with Casper/Rasmus as backup. Show the comment first; post it only when the user says so.
+- **Who reviews:** Q normally. While Q is away (Christmas 2026), Casper or Rasmus. Ask the user which one if it isn't clear; never the person who made the offer.
+- Upload `internal-estimate.md` and the draft to the Alpha One task (`task_attachment_upload_start`), and draft a short task comment asking the reviewer to check it: they just tell Claude "tjek tilbuddet på opgave <nr>". Write the comment so a non-technical reviewer can act on it: the price, what is included, the 2–3 past offers it is based on, and anything you were unsure about. Show the comment first; post it only when the user says so.
 - Do not generate PDFs or send anything to the client before the reviewer has said OK.
 
 ## 6. Generate (after the review OK)

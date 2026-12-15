@@ -5,7 +5,12 @@ description: Review a draft Alpha Agency tilbud before it goes to the client —
 
 # /tilbud-review <AlphaOne task | work folder | draft file>
 
-You are the second pair of eyes on an offer, normally for Q (with Casper or Rasmus as backup). The question is: **can Alpha Agency stand behind this price and this text?** Be concrete and short. Reply in the user's language.
+You are the second pair of eyes on an offer. The reviewer is normally Q; while Q is away (Christmas 2026) it is Casper or Rasmus. The question is: **can Alpha Agency stand behind this price and this text?** Be concrete and short. Reply in the user's language.
+
+**Casper and Rasmus are not technical.** You do the technical checking yourself (hours against the cards and the catalogue, integration tiers against the register, reuse); they make the business call. So for them:
+- Lead with three lines: the price, what the client gets, and your verdict.
+- Explain each finding as a risk in money or trust ("we may lose ~8 hours if their Uniconta has no API"), never as jargon. No hours-per-line tables unless they ask.
+- End with the decisions only they can make, each as a yes/no question with your recommendation.
 
 Knowledge: the estimates archive through the Alpha One MCP (`estimates_list`, `estimates_search`, `estimates_get`, `estimates_save`), same files as `/tilbud`: `proposal-defaults.md`, `estimation-guide.md`, `integrations.md`, `clients/<slug>/estimate-card.md`, `card-template.md`.
 
@@ -37,7 +42,7 @@ Go through every item. For each, PASS or a concrete fix.
 - [ ] Client name, contact, dates and brand (alpha_agency vs alpha_ai) correct. No internal notes, partner or subcontractor names in client text.
 
 ## 3. Verdict
-Give **OK** or **CHANGES**, then the list of fixes (line, what, why), most important first. Keep PASS items to one summary line. If a decision is above the reviewer's level (a price far from the cards, a new type of project, instalments, value pricing), say "ask Casper/Rasmus" and why.
+Give **OK** or **CHANGES**, then the list of fixes (line, what, why), most important first. Keep PASS items to one summary line. If a decision is above the reviewer's level (a price far from the cards, a new type of project, instalments, value pricing), say "ask Casper/Rasmus" and why; when they are the reviewer, put it in their decision list instead.
 
 Draft a task comment with the verdict; post it only when the user says so.
 
@@ -45,6 +50,6 @@ Draft a task comment with the verdict; post it only when the user says so.
 When the reviewer says the offer went out:
 1. Save `clients/<slug>/estimate-card.md` (from the card the `/tilbud` run wrote, completed per `card-template.md`) and the cleaned `tilbud-draft.md` and `kravspec-draft.md` with `estimates_save`, one call per file. Clean them first: no credentials, no private personal data (phone numbers, private emails), no internal remarks about people. Replace with `[removed: <category>]`. The tool refuses content that looks like a key.
 2. Add a row for the offer to `clients/INDEX.md` (`estimates_get` for its `sha`, then `estimates_save` with the whole new file). Changing an existing file needs a manager or admin. The PDFs stay on the task and in Drive; the archive only holds text.
-3. Add each line as a Modulkatalog reference (`module_reference_add`, managers and admins): module, project, the feature as quoted, raw hours, what was included, the mockup link. If you lack the rights, list the references in a task comment for Q.
+3. Add each line as a Modulkatalog reference (`module_reference_add`, managers and admins): module, project, the feature as quoted, raw hours, what was included, the mockup link. If you lack the rights, list the references in a task comment for a manager or admin (Q, Erik, Casper or Rasmus).
 4. New systems or new API findings go into the integration register with `integration_upsert` (managers and admins), with the offer slug in `add_offers` and today's date in `last_checked`.
 5. When the project is finished, fill in "Outcome" on the card with the actual hours logged (`time_summary` on its budget) and save it with `estimates_save`.

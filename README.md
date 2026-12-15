@@ -12,7 +12,7 @@ Claude skills used by the Alpha Agency team, packaged as a Claude Code plugin ma
 | `tasks` | Goes through your open Alpha One tasks: clears dead ones in bulk, then one at a time, overdue first. |
 | `verify` | Before saying a change works: a ladder of checks up to what is actually deployed, and an honest report of how far you got. |
 | `scope` | Turns sales-meeting notes into a scope a developer can estimate from, plus the questions the client still has to answer. |
-| `tilbud-team` | Makes an offer the way Jakob does: similar past projects from the estimates archive, the estimation guide, Modulkatalog and integration tiers, a review by Q, then tilbud, kravspec and mockup. And the review skill for it. |
+| `tilbud-team` | Makes an offer the way Jakob does: similar past projects from the estimates archive, the estimation guide, Modulkatalog and integration tiers, a review (Q, or Casper/Rasmus while Q is away), then tilbud, kravspec and mockup. And the review skill for it. |
 | `issues` | Reviews every open issue in Alpha One's issue tracker: reads the screenshots, finds the cause of bugs in the code, weighs feature requests with you one at a time, then fixes and resolves what you approve. |
 | `mark` | Box bugs, tweaks or questions anywhere on your screen with a hotkey and a short note. Agents fix the bugs and tweaks in parallel, questions get answered in the chat, and a live pane beside the chat shows each mark's status. Windows only. |
 | `design-preflight` | Grills and audits a designer's finished graphics before they go to marketing, the client or the partners: every file against the task, phone test, safe zones, season, brand, Scandinavian style and print. Verdict and fixes in simple English. |
@@ -224,9 +224,9 @@ plugins/scope/skills/scope/
 Two commands:
 - `/tilbud-team:tilbud <Alpha One task, lead or client>`: gathers the meeting notes and
   attachments, asks you the open questions one at a time, finds the 2–3 most similar past offers
-  and estimates from them, drafts the tilbud, and sends it to Q for review. After the OK it
+  and estimates from them, drafts the tilbud, and sends it for review (Q, or Casper/Rasmus while Q is away). After the OK it
   generates the tilbud and kravspec PDFs and the mockup and posts them on the task.
-- `/tilbud-team:tilbud-review <task>`: Q's checklist (hours, integration tiers and clauses, text
+- `/tilbud-team:tilbud-review <task>`: the reviewer's checklist, in plain language for non-technical reviewers (hours, integration tiers and clauses, text
   and terms) with an OK or a list of fixes, and archiving the offer once it is sent.
 
 The past offers, estimate cards, estimation guide and integration notes are **not** in this repo:
@@ -234,7 +234,7 @@ they live in a private archive that the skills read and write through the Alpha 
 (`estimates_search`, `estimates_get`, `estimates_save`). Nobody needs a GitHub account.
 
 **Requirements:** the Alpha One MCP server (`alphaone`) with a sales role, and AlphaMCP for the
-PDFs and the mockup (ask Q for the install link). Sales can add new estimate cards; changing the
+PDFs and the mockup (`claude mcp add --transport http AlphaMCP https://mcp.alphaagency.dk/mcp -s user`). Sales can add new estimate cards; changing the
 guide or an existing card needs a manager or admin.
 
 ## Plugin: voice-setup
