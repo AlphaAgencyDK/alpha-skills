@@ -25,7 +25,7 @@ Go through every item. For each, PASS or a concrete fix.
 - [ ] Sanity check against the totals of the similar cards: if this one is far above or below, there's a reason.
 
 **Integrations**
-- [ ] Every third-party system has a tier, and the tier matches the register (or the API was actually checked).
+- [ ] Every third-party system has a tier, and the tier matches `integration_lookup` (or the API was actually checked).
 - [ ] Every integration is in `integration_conditions` (the fixed clause is printed).
 - [ ] No tier C integration as a fixed price line.
 
@@ -46,5 +46,5 @@ When the reviewer says the offer went out:
 1. Save `clients/<slug>/estimate-card.md` (from the card the `/tilbud` run wrote, completed per `card-template.md`) and the cleaned `tilbud-draft.md` and `kravspec-draft.md` with `estimates_save`, one call per file. Clean them first: no credentials, no private personal data (phone numbers, private emails), no internal remarks about people. Replace with `[removed: <category>]`. The tool refuses content that looks like a key.
 2. Add a row for the offer to `clients/INDEX.md` (`estimates_get` for its `sha`, then `estimates_save` with the whole new file). Changing an existing file needs a manager or admin. The PDFs stay on the task and in Drive; the archive only holds text.
 3. Add each line as a Modulkatalog reference (`module_reference_add`, managers and admins): module, project, the feature as quoted, raw hours, what was included, the mockup link. If you lack the rights, list the references in a task comment for Q.
-4. New systems or new API findings go into the integration register (see `integrations.md`).
+4. New systems or new API findings go into the integration register with `integration_upsert` (managers and admins), with the offer slug in `add_offers` and today's date in `last_checked`.
 5. When the project is finished, fill in "Outcome" on the card with the actual hours logged (`time_summary` on its budget) and save it with `estimates_save`.

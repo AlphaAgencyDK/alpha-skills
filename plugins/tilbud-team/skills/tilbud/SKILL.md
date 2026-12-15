@@ -11,14 +11,14 @@ You are helping a colleague (Erik, Vilda, Q, Rasmus or Casper) make an offer tha
 The knowledge lives in the private **estimates archive**, read through the Alpha One MCP: `estimates_list`, `estimates_search`, `estimates_get` (and `estimates_save` to add a card). Paths below are archive paths:
 - `proposal-defaults.md`: the rules. **Read it first** and follow it from the first number you write.
 - `estimation-guide.md`: how we estimate and what moves an estimate up or down. **Read it before estimating.**
-- `integrations.md`: integration tiers, how to check API access, and the register.
+- `integrations.md`: integration tiers and how to check API access. The register itself is in Alpha One: `integration_lookup`.
 - `clients/INDEX.md`: one row per past offer. `clients/<slug>/estimate-card.md`: one card per past offer (scope, hours by line, reuse, drivers, integrations, outcome), next to the cleaned `tilbud-draft.md` and `kravspec-draft.md`.
 - `reference/hvad-er-alphacrm.md` and `reference/alphaone-feature-reference.md`: what already exists.
 
 If `estimates_*` answers `not_configured` or `github_auth`, tell the user to ask an admin (Jakob, Rasmus or Casper) to fix the GitHub token in Alpha One Settings → API Credentials. Don't estimate without the guide and the cards.
 
 Tools (load with one tool search):
-- Alpha One MCP (`mcp__alphaone__*`): `estimates_list, estimates_search, estimates_get, estimates_save, whoami, resolve, get, query, task_get, task_attachments, task_attachment_read, task_comment, task_attachment_upload_start, meeting_notes_list, meeting_notes_get, sales_meetings_list, module_catalog, proposals_overview, lead_comment, get_drive_file_content`.
+- Alpha One MCP (`mcp__alphaone__*`): `estimates_list, estimates_search, estimates_get, estimates_save, integration_lookup, integration_upsert, whoami, resolve, get, query, task_get, task_attachments, task_attachment_read, task_comment, task_attachment_upload_start, meeting_notes_list, meeting_notes_get, sales_meetings_list, module_catalog, proposals_overview, lead_comment, get_drive_file_content`.
 - AlphaMCP (`mcp__AlphaMCP__*`): `draft_tilbud, generate_tilbud, draft_kravspecifikation, generate_kravspecifikation, mockup_create, mockup_publish`.
 
 If Alpha One is missing: `claude mcp add --transport http alphaone https://one.mcp.alphaagency.dk`, then sign in through `/mcp`. If AlphaMCP is missing, ask Q for the install link. Without them, stop after the estimate (step 4) and say what was skipped.
@@ -39,7 +39,7 @@ Show a tight summary first: what we know, what's decided, and the open questions
 
 Then ask **one question at a time**, each with your recommended answer so the seller can just say yes. Answer from the sources yourself when you can. "Ved ikke" puts the question on a client question list. Stop when nothing open would change the price.
 
-**Integrations:** for every third-party system, look it up in the integration register (`integrations.md` says where) and give it a tier A/B/C. If it's not in the register, it's tier C until someone has checked the vendor's API docs — check them now if they're public, and say what you found.
+**Integrations:** for every third-party system, look it up with `integration_lookup` and use its tier A/B/C. If it's not in the register, it's tier C until someone has checked the vendor's API docs — check them now if they're public, and say what you found.
 
 ## 4. Estimate
 Write `internal-estimate.md` in the work folder:
