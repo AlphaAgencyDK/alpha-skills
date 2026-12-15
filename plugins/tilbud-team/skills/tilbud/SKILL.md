@@ -64,6 +64,9 @@ Call `draft_tilbud` with the agreed figures (exactly as written, no multiplier),
 - `generate_tilbud` from the approved figures, `generate_kravspecifikation`.
 - The mockup via `mockup_create` and `mockup_publish` (normal mockup pipeline, not a full prototype). Find the client's logo and colours yourself. Mockup text is Danish. For a standalone custom app (not AlphaCRM): remove the "Baseline" nav and footer and set `baselineNavMin: 0`; give wide tables full width.
 - On the final `mockup_publish`, pass `lead: "<lead id>"` so the mockup lands on the lead's Offers card.
+- **Publish only through `mockup_publish`. Never git, gh, a clone or a script of your own**, even if they happen to work on this machine: the user has no GitHub access, and a mockup pushed any other way can't be maintained by the next person. `mockup_create` returns ~50 KB, so it often arrives as a saved file: read that file, that is normal.
+- Stage the screens in a few `stage=True` calls, then publish once (see the tool description). The smoke checks gate every publish, so a first publish that fails is normal, not a crash: read the `failures` list, fix exactly those files, and publish again. Explain each failure to the user in plain words.
+- Still failing after three rounds, or an error that isn't a check (token, repo, timeout): stop. Send the tilbud and kravspec without the mockup, tell the user the mockup is on hold, and put the exact error in a task comment for Jakob (back in January). The offer never waits for the mockup.
 - If you republish a PDF, give it a new filename (`-v2`): the old one stays cached for 4 h.
 
 ## 7. Close the loop
